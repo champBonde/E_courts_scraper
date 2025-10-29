@@ -1,0 +1,93 @@
+
+
+# Court Cause List Scraper
+
+A simple Flask web application that scrapes and downloads Indian district court cause lists as PDFs in real time, based on user inputs of state, district, court complex, court name, and date.
+
+## Features
+
+- Real-time scraping of cause lists from official eCourts services
+- Input form UI to select State, District, Court Complex, Court Name, and Date
+- Download cause lists as PDF files automatically generated from the scraped content
+- Supports fetching multiple courts cause lists for any given date
+- Lightweight, easy to deploy Python Flask app
+
+## Technologies Used
+
+- Python 3.x
+- Flask (Web framework)
+- Requests (HTTP client)
+- BeautifulSoup4 (HTML parsing)
+- pdfkit (HTML to PDF conversion)
+- wkhtmltopdf (PDF rendering engine, external dependency)
+
+## Setup and Installation
+
+1. Clone the repository  
+   `git clone <your-repo-url>`
+
+2. Create and activate a virtual environment (recommended)  
+   - Windows: `python -m venv venv` & `venv\Scripts\activate`  
+   - macOS/Linux: `python3 -m venv venv` & `source venv/bin/activate`
+
+3. Install required packages  
+   `pip install -r requirements.txt`
+
+4. Install wkhtmltopdf  
+   Download from [https://wkhtmltopdf.org/downloads.html](https://wkhtmltopdf.org/downloads.html) and follow installation instructions for your OS.
+
+5. Run the Flask app  
+   `python app.py`
+
+6. Access the app in browser at `http://127.0.0.1:5000/`
+
+#Usage
+
+- Fill in the form with required details (State, District, Court Complex, Court Name, Date).
+- Submit the form to scrape the court cause list in real time.
+- The app will generate and download the corresponding PDF file of the cause list.
+
+#Folder Structure
+
+```
+/project-root
+    /templates
+        index.html              # HTML form for input
+    app.py                      # Flask application main script
+    scraper.py                  # Scraper and PDF generation logic
+    requirements.txt            # Python dependencies
+    README.md                   # This documentation file
+```
+
+#Troubleshooting
+
+- Ensure `index.html` is correctly placed inside the `templates` folder.
+- Confirm `wkhtmltopdf` is installed and added to system PATH.
+- Verify network connectivity to the eCourts service URLs.
+- For site structure changes, update scraper parsing logic in `scraper.py`.
+
+#sample example: Step 3: Fill in the form example values:
+State: MH (for Maharashtra)
+
+District: Pune
+
+Court Complex: Pune District Court
+
+Court Name: District Court
+
+Date: Select a recent date in yyyy-mm-dd format, e.g., 2025-10-19
+
+#Author
+
+Sayee Bankhele  
+BTech AI Student, DPU Pune  
+[sayee1518@gmail.com or sayee02]
+
+#References:
+
+[1](https://gitlab.doc.ic.ac.uk/paas-templates/python-flask-template/-/blob/master/README.md)
+[2](https://realpython.com/readme-python-project/)
+[3](https://docs.readme.com/main/docs/python-flask-api-metrics)
+[4](https://www.reddit.com/r/flask/comments/1ekjvap/i_made_a_quickstart_template_for_flask_apps/)
+[5](https://cubettech.com/resources/blog/the-essential-readme-file-elevating-your-project-with-a-comprehensive-document/)
+[6](https://vsupalov.com/flask-app-starting-project/)
